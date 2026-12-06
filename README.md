@@ -28,7 +28,7 @@ RRFM: Remus Rigo File Manager, a two-panel file manager for Windows
 
 ## User's Guide
 
-See the [User's Guide](UsersGuide.md) for downloads, installation and usage.
+See the [User's Guide](Users%20Guide.md) for downloads, installation and usage.
 
 
 
