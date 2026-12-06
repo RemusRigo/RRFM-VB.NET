@@ -2,14 +2,18 @@
 
 Module FM_UI
 
-    Public Sub ScanDrives(cbLeft As ComboBox, cbRight As ComboBox)
-        cbLeft.Items.Clear()
-        cbRight.Items.Clear()
-        For Each drv In DriveInfo.GetDrives()
-            cbLeft.Items.Add(drv.Name.ToUpper)
-            cbRight.Items.Add(drv.Name.ToUpper)
-        Next
-    End Sub
+    '----------------------------------------------------------------------------------------------
+    ' FormatSize: 1536 -> "1.5 KB"
+    Public Function FormatSize(bytes As Long) As String
+        Dim units() As String = {"B", "KB", "MB", "GB", "TB"}
+        Dim v As Double = bytes
+        Dim i As Integer = 0
+        While v >= 1024 AndAlso i < units.Length - 1
+            v /= 1024
+            i += 1
+        End While
+        Return If(i = 0, v.ToString("0") & " B", v.ToString("0.##") & " " & units(i))
+    End Function
 
     '----------------------------------------------------------------------------------------------
     ' ToggleMark: Mark a file as selected/deselected

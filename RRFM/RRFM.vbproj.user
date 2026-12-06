@@ -1,10 +1,16 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Compile Update="Classes\ctrlFilePanel.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Update="Classes\ctrlProgressBarPercentage.vb">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Update="Forms\frmCopyMove.vb">
+    <Compile Update="Forms\frmCfg.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmCopyMoveDelete.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\frmFM.vb">

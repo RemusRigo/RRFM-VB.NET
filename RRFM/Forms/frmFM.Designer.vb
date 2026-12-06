@@ -24,20 +24,17 @@ Partial Class frmFM
    Private Sub InitializeComponent()
       Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmFM))
       SplitContainer = New SplitContainer()
-      lblPathLeft = New Label()
-      cbDrvLeft = New ComboBox()
-      lvLeft = New ListView()
-      lblPathRight = New Label()
-      cbDrvRight = New ComboBox()
-      lvRight = New ListView()
+      pnlLeft = New ctrlFilePanel()
+      pnlRight = New ctrlFilePanel()
       mnuFM = New MenuStrip()
       mnuFM_File = New ToolStripMenuItem()
       mnuFM_File_Exit = New ToolStripMenuItem()
-      MnuFM_Tools = New ToolStripMenuItem()
+      mnuFM_Tools = New ToolStripMenuItem()
       mnuFM_Settings = New ToolStripMenuItem()
+      mnuFM_Settings_All = New ToolStripMenuItem()
       mnuFM_About = New ToolStripMenuItem()
       ToolStrip = New ToolStrip()
-      ToolStripButton1 = New ToolStripButton()
+      tsBtnSettings = New ToolStripButton()
       StatusStrip = New StatusStrip()
       tsStatusLabelInfo = New ToolStripStatusLabel()
       tsStatusLabelAppInfo = New ToolStripStatusLabel()
@@ -58,78 +55,34 @@ Partial Class frmFM
       ' 
       ' SplitContainer.Panel1
       ' 
-      SplitContainer.Panel1.Controls.Add(lblPathLeft)
-      SplitContainer.Panel1.Controls.Add(cbDrvLeft)
-      SplitContainer.Panel1.Controls.Add(lvLeft)
-      ' 
+      SplitContainer.Panel1.Controls.Add(pnlLeft)
+      '
       ' SplitContainer.Panel2
-      ' 
-      SplitContainer.Panel2.Controls.Add(lblPathRight)
-      SplitContainer.Panel2.Controls.Add(cbDrvRight)
-      SplitContainer.Panel2.Controls.Add(lvRight)
+      '
+      SplitContainer.Panel2.Controls.Add(pnlRight)
       SplitContainer.Size = New Size(1008, 524)
       SplitContainer.SplitterDistance = 492
       SplitContainer.TabIndex = 0
-      ' 
-      ' lblPathLeft
-      ' 
-      lblPathLeft.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
-      lblPathLeft.Location = New Point(60, 2)
-      lblPathLeft.Name = "lblPathLeft"
-      lblPathLeft.Size = New Size(430, 23)
-      lblPathLeft.TabIndex = 2
-      lblPathLeft.TextAlign = ContentAlignment.MiddleLeft
-      ' 
-      ' cbDrvLeft
-      ' 
-      cbDrvLeft.FormattingEnabled = True
-      cbDrvLeft.Location = New Point(2, 2)
-      cbDrvLeft.Name = "cbDrvLeft"
-      cbDrvLeft.Size = New Size(53, 23)
-      cbDrvLeft.TabIndex = 1
-      ' 
-      ' lvLeft
-      ' 
-      lvLeft.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
-      lvLeft.FullRowSelect = True
-      lvLeft.Location = New Point(0, 30)
-      lvLeft.Name = "lvLeft"
-      lvLeft.Size = New Size(492, 491)
-      lvLeft.TabIndex = 0
-      lvLeft.UseCompatibleStateImageBehavior = False
-      lvLeft.View = View.Details
-      ' 
-      ' lblPathRight
-      ' 
-      lblPathRight.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
-      lblPathRight.Location = New Point(63, 3)
-      lblPathRight.Name = "lblPathRight"
-      lblPathRight.Size = New Size(430, 23)
-      lblPathRight.TabIndex = 4
-      lblPathRight.TextAlign = ContentAlignment.MiddleLeft
-      ' 
-      ' cbDrvRight
-      ' 
-      cbDrvRight.FormattingEnabled = True
-      cbDrvRight.Location = New Point(5, 3)
-      cbDrvRight.Name = "cbDrvRight"
-      cbDrvRight.Size = New Size(53, 23)
-      cbDrvRight.TabIndex = 3
-      ' 
-      ' lvRight
-      ' 
-      lvRight.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
-      lvRight.FullRowSelect = True
-      lvRight.Location = New Point(0, 30)
-      lvRight.Name = "lvRight"
-      lvRight.Size = New Size(512, 491)
-      lvRight.TabIndex = 1
-      lvRight.UseCompatibleStateImageBehavior = False
-      lvRight.View = View.Details
+      '
+      ' pnlLeft
+      '
+      pnlLeft.Dock = DockStyle.Fill
+      pnlLeft.Location = New Point(0, 0)
+      pnlLeft.Name = "pnlLeft"
+      pnlLeft.Size = New Size(492, 524)
+      pnlLeft.TabIndex = 0
+      '
+      ' pnlRight
+      '
+      pnlRight.Dock = DockStyle.Fill
+      pnlRight.Location = New Point(0, 0)
+      pnlRight.Name = "pnlRight"
+      pnlRight.Size = New Size(512, 524)
+      pnlRight.TabIndex = 0
       ' 
       ' mnuFM
       ' 
-      mnuFM.Items.AddRange(New ToolStripItem() {mnuFM_File, MnuFM_Tools, mnuFM_Settings, mnuFM_About})
+      mnuFM.Items.AddRange(New ToolStripItem() {mnuFM_File, mnuFM_Tools, mnuFM_Settings, mnuFM_About})
       mnuFM.Location = New Point(0, 0)
       mnuFM.Name = "mnuFM"
       mnuFM.Size = New Size(1008, 24)
@@ -146,20 +99,27 @@ Partial Class frmFM
       ' mnuFM_File_Exit
       ' 
       mnuFM_File_Exit.Name = "mnuFM_File_Exit"
-      mnuFM_File_Exit.Size = New Size(92, 22)
+      mnuFM_File_Exit.Size = New Size(180, 22)
       mnuFM_File_Exit.Text = "E&xit"
       ' 
-      ' MnuFM_Tools
+      ' mnuFM_Tools
       ' 
-      MnuFM_Tools.Name = "MnuFM_Tools"
-      MnuFM_Tools.Size = New Size(47, 20)
-      MnuFM_Tools.Text = "&Tools"
+      mnuFM_Tools.Name = "mnuFM_Tools"
+      mnuFM_Tools.Size = New Size(47, 20)
+      mnuFM_Tools.Text = "&Tools"
       ' 
       ' mnuFM_Settings
       ' 
+      mnuFM_Settings.DropDownItems.AddRange(New ToolStripItem() {mnuFM_Settings_All})
       mnuFM_Settings.Name = "mnuFM_Settings"
       mnuFM_Settings.Size = New Size(61, 20)
       mnuFM_Settings.Text = "&Settings"
+      ' 
+      ' mnuFM_Settings_All
+      ' 
+      mnuFM_Settings_All.Name = "mnuFM_Settings_All"
+      mnuFM_Settings_All.Size = New Size(180, 22)
+      mnuFM_Settings_All.Text = "&All"
       ' 
       ' mnuFM_About
       ' 
@@ -169,21 +129,21 @@ Partial Class frmFM
       ' 
       ' ToolStrip
       ' 
-      ToolStrip.Items.AddRange(New ToolStripItem() {ToolStripButton1})
+      ToolStrip.Items.AddRange(New ToolStripItem() {tsBtnSettings})
       ToolStrip.Location = New Point(0, 24)
       ToolStrip.Name = "ToolStrip"
       ToolStrip.Size = New Size(1008, 25)
       ToolStrip.TabIndex = 2
       ToolStrip.Text = "ToolStrip1"
       ' 
-      ' ToolStripButton1
+      ' tsBtnSettings
       ' 
-      ToolStripButton1.DisplayStyle = ToolStripItemDisplayStyle.Image
-      ToolStripButton1.Image = CType(resources.GetObject("ToolStripButton1.Image"), Image)
-      ToolStripButton1.ImageTransparentColor = Color.Magenta
-      ToolStripButton1.Name = "ToolStripButton1"
-      ToolStripButton1.Size = New Size(23, 22)
-      ToolStripButton1.Text = "ToolStripButton1"
+      tsBtnSettings.DisplayStyle = ToolStripItemDisplayStyle.Image
+      tsBtnSettings.Image = CType(resources.GetObject("tsBtnSettings.Image"), Image)
+      tsBtnSettings.ImageTransparentColor = Color.Magenta
+      tsBtnSettings.Name = "tsBtnSettings"
+      tsBtnSettings.Size = New Size(23, 22)
+      tsBtnSettings.Text = "Settings"
       ' 
       ' StatusStrip
       ' 
@@ -234,21 +194,18 @@ Partial Class frmFM
    End Sub
 
    Friend WithEvents SplitContainer As SplitContainer
-   Friend WithEvents lvLeft As ListView
-   Friend WithEvents lvRight As ListView
-   Friend WithEvents cbDrvLeft As ComboBox
+   Friend WithEvents pnlLeft As ctrlFilePanel
+   Friend WithEvents pnlRight As ctrlFilePanel
    Friend WithEvents mnuFM As MenuStrip
    Friend WithEvents mnuFM_File As ToolStripMenuItem
    Friend WithEvents mnuFM_File_Exit As ToolStripMenuItem
    Friend WithEvents mnuFM_Settings As ToolStripMenuItem
    Friend WithEvents mnuFM_About As ToolStripMenuItem
-   Friend WithEvents MnuFM_Tools As ToolStripMenuItem
+   Friend WithEvents mnuFM_Tools As ToolStripMenuItem
    Friend WithEvents ToolStrip As ToolStrip
-   Friend WithEvents ToolStripButton1 As ToolStripButton
-   Friend WithEvents lblPathLeft As Label
+   Friend WithEvents tsBtnSettings As ToolStripButton
    Friend WithEvents StatusStrip As StatusStrip
    Friend WithEvents tsStatusLabelInfo As ToolStripStatusLabel
-    Friend WithEvents lblPathRight As Label
-    Friend WithEvents cbDrvRight As ComboBox
     Friend WithEvents tsStatusLabelAppInfo As ToolStripStatusLabel
+   Friend WithEvents mnuFM_Settings_All As ToolStripMenuItem
 End Class

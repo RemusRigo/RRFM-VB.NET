@@ -1,48 +1,12 @@
 ﻿Imports System.IO
 
-Public Enum PanelSide
-    Left
-    Right
+Public Enum Mode
+    Copy
+    Move
+    Delete
 End Enum
 
 Public Class FileManager
-
-    Public Property ActivePanel As PanelSide
-
-    Public Property LeftPath As String
-    Public Property RightPath As String
-    Public Property MarkedItemsLeft As New HashSet(Of String)
-    Public Property MarkedItemsRight As New HashSet(Of String)
-
-    Public ReadOnly Property CurrentPath As String
-        Get
-            If ActivePanel = PanelSide.Left Then
-                Return LeftPath
-            Else
-                Return RightPath
-            End If
-        End Get
-    End Property
-
-    Public ReadOnly Property SourcePath As String
-        Get
-            If ActivePanel = PanelSide.Left Then
-                Return LeftPath
-            Else
-                Return RightPath
-            End If
-        End Get
-    End Property
-
-    Public ReadOnly Property TargetPath As String
-        Get
-            If ActivePanel = PanelSide.Left Then
-                Return RightPath
-            Else
-                Return LeftPath
-            End If
-        End Get
-    End Property
 
     '----------------------------------------------------------------------------------------------
     ' Create Folder

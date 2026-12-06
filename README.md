@@ -2,6 +2,8 @@
 
 RRFM: Remus Rigo File Manager, a two-panel file manager for Windows
 
+![Screenshot](https://github.com/RemusRigo/RRFM-VB.NET/blob/main/Screenshots/Screenshot.png)
+
 
 
 ## Author
@@ -13,11 +15,14 @@ RRFM: Remus Rigo File Manager, a two-panel file manager for Windows
 
 ## Features
 
-* Two panels (left and right), each showing a folder: name, extension, size
-* Double-click a folder to open it, `..` to go to the parent folder, `.` to refresh
-* Double-click a file to open it with its default application
-* Remembers the window position and size, the splitter position and both folders (JSON file)
-* Planned: copy, move, delete, rename
+* Two panels (left and right)
+* Keyboard shortcuts:
+  * F5 : Copy files/folders
+  * F6 : Move files/folders
+  * F7 : Create folder
+  * Del : Delete files/folders to Recycle Bin
+  * Shift+Del : Delete files/folders permanently
+
 
 
 
@@ -29,19 +34,26 @@ See the [User's Guide](UsersGuide.md) for downloads, installation and usage.
 
 ## Statistics
 
-![VB.NET](https://img.shields.io/badge/Language-VB.NET-blue)
-![.NET8.0](https://img.shields.io/badge/Runtime-.NET%208.0-lightblue)
-![.NET10.0](https://img.shields.io/badge/Runtime-.NET%2010.0-lightblue)
-![VS](https://img.shields.io/badge/IDE-Visual%20Studio-purple)
-![JSON](https://img.shields.io/badge/File-JSON-yellow)
+![Lang](https://img.shields.io/badge/Language-VB.NET-blue)
+<br>
+![Runtime](https://img.shields.io/badge/Runtime-.NET%208.0-lightblue)
+![Runtime](https://img.shields.io/badge/Runtime-.NET%2010.0-lightblue)
+<br>
+![IDE](https://img.shields.io/badge/IDE-Visual%20Studio-purple)
+<br>
+![File](https://img.shields.io/badge/File-JSON-yellow)
 <br>
 ![status](https://img.shields.io/badge/status-in%20progress-orange)
-![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/RemusRigo/RRFM-VB.NET/total)
+<br>
+![Downloads](https://img.shields.io/github/downloads/RemusRigo/RRFM-VB.NET/total)
 
 
 
 ## Roadmap
 
+* 2026-12-06: Fix: IDE error for multiple frameworks
+* 2026-10-31: Upd: Change current method to save settings into a class
+* 2026-10-29: Add: Implement new method for Copy/Move/Delete that uses the frmCopyMove
 * 2026-10-29: Add: Build Form & UI for Copy/Move files
 * 2026-10-29: Fix: Logic in LoadPath: leftPath and rightPath didn't save the current path correctly
 * 2026-10-29: Upd: Moved all data/procedures/functions to the FileManager class

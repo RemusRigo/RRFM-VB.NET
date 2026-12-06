@@ -1,5 +1,5 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
-Partial Class frmCopyMove
+Partial Class frmCopyMoveDelete
    Inherits System.Windows.Forms.Form
 
    'Form overrides dispose to clean up the component list.
@@ -30,6 +30,7 @@ Partial Class frmCopyMove
       lblTotalSize = New Label()
       lblTotalItems = New Label()
       pnlItems = New Panel()
+      btnStart = New Button()
       pnlBorder.SuspendLayout()
       Panel1.SuspendLayout()
       SuspendLayout()
@@ -37,6 +38,7 @@ Partial Class frmCopyMove
       ' pnlBorder
       ' 
       pnlBorder.BorderStyle = BorderStyle.FixedSingle
+      pnlBorder.Controls.Add(btnStart)
       pnlBorder.Controls.Add(btnPause)
       pnlBorder.Controls.Add(btnCancel)
       pnlBorder.Controls.Add(Panel1)
@@ -112,14 +114,24 @@ Partial Class frmCopyMove
       pnlItems.Size = New Size(770, 30)
       pnlItems.TabIndex = 8
       ' 
-      ' frmCopyMove
+      ' btnStart
+      ' 
+      btnStart.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+      btnStart.Location = New Point(557, 131)
+      btnStart.Name = "btnStart"
+      btnStart.Size = New Size(70, 23)
+      btnStart.TabIndex = 9
+      btnStart.Text = "&Start"
+      btnStart.UseVisualStyleBackColor = True
+      ' 
+      ' frmCopyMoveDelete
       ' 
       AutoScaleDimensions = New SizeF(7F, 15F)
       AutoScaleMode = AutoScaleMode.Font
       ClientSize = New Size(784, 159)
       ControlBox = False
       Controls.Add(pnlBorder)
-      Name = "frmCopyMove"
+      Name = "frmCopyMoveDelete"
       StartPosition = FormStartPosition.CenterParent
       Text = "Copy/Move"
       pnlBorder.ResumeLayout(False)
@@ -135,4 +147,5 @@ Partial Class frmCopyMove
    Friend WithEvents Panel1 As Panel
    Friend WithEvents btnCancel As Button
    Friend WithEvents btnPause As Button
+   Friend WithEvents btnStart As Button
 End Class
