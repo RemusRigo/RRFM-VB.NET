@@ -1,14 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
    <PropertyGroup>
-      <OutputType>WinExe</OutputType>
-      <UseWindowsForms>true</UseWindowsForms>
-      <StartupObject>RRFM.MainProgram</StartupObject>
-      <MyType>None</MyType>
       <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+      <MyType>None</MyType>
+      <OutputType>WinExe</OutputType>
       <Platforms>x64;x86</Platforms>
+      <StartupObject>RRFM.MainProgram</StartupObject>
       <TargetFrameworks>net10.0-windows</TargetFrameworks>
       <TargetFrameworks Condition="'$(BuildingInsideVisualStudio)' == 'true'">net10.0-windows</TargetFrameworks>
+      <UseWindowsForms>true</UseWindowsForms>
    </PropertyGroup>
 
   <PropertyGroup Condition="'$(TargetFramework)' != ''">
